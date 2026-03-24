@@ -1,191 +1,169 @@
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
 import heroDashboard from '../assets/hero-dashboard.png';
 import specialistImg from '../assets/specialist.png';
+import Reveal from './Reveal';
 
-const Hero = () => {
-  const sectionRef = useRef(null);
-  const card1Ref = useRef(null);
-  const card2Ref = useRef(null);
+const metrics = [
+  { value: '73+', label: 'course modules' },
+  { value: '25+', label: 'certifications' },
+  { value: '18+', label: 'years of mentor experience' },
+  { value: '100%', label: 'placement-led support' },
+];
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Entry animations
-      gsap.from(".hero-content > *", {
-        y: 50,
-        opacity: 0,
-        duration: 1,
-        stagger: 0.2,
-        ease: "power4.out"
-      });
+const promiseChips = ['Gen AI modules', 'Live projects', 'Scholarships', 'EMI options'];
 
-      // Floating animations for cards
-      gsap.to(card1Ref.current, {
-        y: -10,
-        rotation: -1,
-        duration: 4,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut"
-      });
+const heroSignals = [
+  {
+    icon: 'co_present',
+    title: 'Live cohorts',
+    detail: 'Learn with mentor-led sessions and accountable guidance.',
+  },
+  {
+    icon: 'workspace_premium',
+    title: 'Certification-led',
+    detail: 'Structured modules designed around career-ready proof.',
+  },
+  {
+    icon: 'trending_up',
+    title: 'Career movement',
+    detail: 'Built to connect learning with internships and placements.',
+  },
+];
 
-      gsap.to(card2Ref.current, {
-        y: 10,
-        rotation: 1,
-        duration: 5,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-        delay: 0.5
-      });
-    }, sectionRef);
+const quickCards = [
+  { label: 'Program shape', value: '2 tracks' },
+  { label: 'Role outcomes', value: '5 lanes' },
+  { label: 'Payment flexibility', value: 'EMI ready' },
+];
 
-    return () => ctx.revert();
-  }, []);
-
+function Hero() {
   return (
-    <section ref={sectionRef} className="relative min-h-screen flex items-center px-6 overflow-hidden py-20 bg-gradient-to-br from-[#0a0a0a] via-[#131313] to-[#1a1410]">
-      {/* Enhanced gradient background with warmer tones */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-primary/8 via-transparent to-transparent -z-10"></div>
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_var(--tw-gradient-stops))] from-amber-900/10 via-transparent to-transparent -z-10"></div>
-      
-      {/* Refined grid pattern */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(229,196,131,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(229,196,131,0.02)_1px,transparent_1px)] bg-[size:80px_80px] -z-10"></div>
-      
-      {/* Ambient glow effects */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[120px] -z-10"></div>
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-amber-600/5 rounded-full blur-[120px] -z-10"></div>
-      
-      <div className="max-w-7xl w-full mx-auto relative z-10">
-        <div className="grid lg:grid-cols-[1fr_2fr_1fr] gap-8 items-center">
-          
-          {/* Left Card - Dashboard */}
-          <div ref={card1Ref} className="hidden lg:block">
-            <div className="relative group">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-amber-500/10 to-transparent blur-2xl opacity-60 group-hover:opacity-80 transition-opacity duration-500 rounded-[2rem]"></div>
-              <div className="relative p-2.5 bg-gradient-to-br from-[#1a1816]/90 to-[#151413]/90 backdrop-blur-xl rounded-[1.5rem] border border-primary/20 shadow-[0_20px_60px_rgba(229,196,131,0.15)] overflow-hidden ring-1 ring-white/10">
-                <img src={heroDashboard} alt="Dashboard Analytics" className="w-full rounded-[1.2rem] opacity-95" />
-              </div>
-            </div>
-          </div>
+    <section id="hero" className="section-shell">
+      <div className="panel-dark relative overflow-hidden px-5 py-6 sm:px-8 sm:py-8 lg:px-12 lg:py-10">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(246,182,60,0.22),_transparent_30%),radial-gradient(circle_at_center_right,_rgba(48,83,170,0.26),_transparent_30%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.03),transparent_26%,rgba(255,255,255,0.02)_100%)]" />
 
-          {/* Center Content */}
-          <div className="hero-content text-center">
-            {/* Badge with enhanced styling */}
-            <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-primary/20 to-amber-600/15 border border-primary/40 mb-8 backdrop-blur-sm shadow-lg shadow-primary/10">
-              <span className="w-2 h-2 rounded-full bg-primary shadow-lg shadow-primary/50 animate-pulse"></span>
-              <p className="font-label text-[#e5c483] tracking-[0.25em] uppercase text-xs font-semibold">The Digital Curator</p>
+        <div className="relative z-10 lg:flex lg:min-h-[calc(100svh-6.5rem)] lg:flex-col lg:justify-center">
+          <div className="grid gap-8 xl:grid-cols-[minmax(0,1.05fr)_minmax(420px,0.95fr)] xl:items-center">
+            <Reveal variant="left" className="max-w-2xl">
+            <div className="section-kicker border-white/10 bg-white/5 text-white/72">
+              IconsBase · The AI Institute
             </div>
-            
-            {/* Improved heading with enhanced contrast */}
-            <h1 className="font-headline text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.1] tracking-tight text-white mb-6 max-w-4xl mx-auto drop-shadow-2xl">
-              Everyone is learning digital marketing. <span className="relative inline-block">
-                <span className="italic text-[#e5c483] drop-shadow-[0_0_40px_rgba(229,196,131,0.5)]">Nobody is getting hired.</span>
-                <svg className="absolute -bottom-2 left-0 w-full h-3 text-primary/50" viewBox="0 0 300 12" preserveAspectRatio="none">
-                  <path d="M0,7 Q75,3 150,7 T300,7" stroke="currentColor" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
-                </svg>
-              </span>
+
+            <div className="mt-4 flex flex-wrap gap-3">
+              <div className="gold-badge glow-accent">AI-first digital marketing cohorts</div>
+              <div className="chip-dark">Google-aligned credibility</div>
+            </div>
+
+            <h1 className="mt-6 max-w-[13ch] font-display text-[clamp(2.9rem,8vw,5.4rem)] font-semibold leading-[0.94] tracking-[-0.04em] text-white">
+              AI-led digital marketing training with live cohorts, mentor feedback, and a direct path to real career movement.
             </h1>
-            
-            {/* Enhanced description */}
-            <p className="text-[#e5e2e1] text-base md:text-lg lg:text-xl max-w-2xl mx-auto font-normal leading-relaxed mb-10">
-              Because courses teach theory. The market pays for <span className="text-[#e5c483] font-semibold">execution</span>.<br/>
-              Stop consuming, start curating your future.
+
+            <p className="mt-6 max-w-xl text-base leading-8 text-white/72 sm:text-lg">
+              Learn through structured modules, live sessions, certifications, scholarships, and job-focused support built
+              for students, freelancers, founders, and professionals who want practical, market-ready skills.
             </p>
-            
-            {/* Enhanced CTA section */}
-            <div className="flex flex-col items-center gap-5">
-              <div className="relative group">
-                <div className="absolute -inset-1.5 bg-gradient-to-r from-primary via-amber-400 to-primary opacity-75 blur-xl group-hover:opacity-100 group-hover:blur-2xl transition-all duration-500 rounded-full"></div>
-                <a href="#apply">
-                  <button className="relative bg-gradient-to-r from-[#e5c483] via-[#f0d499] to-[#e5c483] text-[#2a1f0a] px-10 py-5 rounded-full font-bold text-xs tracking-[0.15em] uppercase hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-[0_20px_60px_-15px_rgba(229,196,131,0.5)] hover:shadow-[0_30px_80px_-15px_rgba(229,196,131,0.7)]">
-                    Join This Month's Batch
-                  </button>
-                </a>
-              </div>
-              
-              {/* Trust indicators */}
-              <div className="flex items-center gap-3 text-[#d0c5b5] text-xs font-label tracking-wider uppercase">
-                <span className="material-symbols-outlined text-[#e5c483] text-base drop-shadow-lg" style={{ fontVariationSettings: "'FILL' 1" }}>verified</span>
-                <span>Instant Access</span>
-                <span className="opacity-50">•</span>
-                <span>No Card Required</span>
-              </div>
+
+            <div className="mt-7 flex flex-wrap gap-3">
+              {promiseChips.map((chip, index) => (
+                <Reveal key={chip} delay={index * 70} variant="up" className="chip-dark interactive-card">
+                  {chip}
+                </Reveal>
+              ))}
             </div>
 
-            {/* Mobile Cards */}
-            <div className="lg:hidden mt-12 space-y-6">
-              <div className="max-w-md mx-auto">
-                <div className="relative group">
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-amber-500/10 to-transparent blur-2xl opacity-60 rounded-[2rem]"></div>
-                  <div className="relative p-2.5 bg-gradient-to-br from-[#1a1816]/90 to-[#151413]/90 backdrop-blur-xl rounded-[1.5rem] border border-primary/20 shadow-[0_20px_60px_rgba(229,196,131,0.15)] overflow-hidden ring-1 ring-white/10">
-                    <img src={heroDashboard} alt="Dashboard Analytics" className="w-full rounded-[1.2rem] opacity-95" />
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href="#apply" className="cta-primary w-full sm:w-auto">
+                Apply for Next Batch
+                <span className="material-symbols-outlined text-base">arrow_forward</span>
+              </a>
+              <a href="#curriculum" className="cta-secondary w-full border-white/12 bg-white/5 text-white hover:border-white/20 hover:bg-white/10 sm:w-auto">
+                View Career Paths
+              </a>
+            </div>
+
+            </Reveal>
+
+            <Reveal variant="right" delay={120} className="space-y-4">
+              <div className="interactive-card overflow-hidden rounded-[30px] border border-white/10 bg-[#08101d] p-3 shadow-[0_40px_100px_rgba(3,10,24,0.5)]">
+                <div className="interactive-media relative overflow-hidden rounded-[24px] border border-white/10">
+                  <img
+                    src={heroDashboard}
+                    alt="IconsBase digital dashboard"
+                    className="h-[300px] w-full object-cover object-center sm:h-[360px] lg:h-[460px]"
+                  />
+
+                  <div className="absolute left-4 top-4 rounded-full border border-white/12 bg-[#0c162a]/82 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#9db0cb] backdrop-blur-sm">
+                    Program preview
                   </div>
-                </div>
-              </div>
-              
-              <div className="max-w-sm mx-auto">
-                <div className="relative group">
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/15 to-amber-600/10 blur-xl opacity-50 rounded-[2rem]"></div>
-                  <div className="relative p-6 bg-gradient-to-br from-[#1f1d1a]/95 to-[#181614]/95 backdrop-blur-xl rounded-[1.5rem] border border-primary/20 shadow-[0_20px_60px_rgba(229,196,131,0.2)] space-y-6 ring-1 ring-white/10">
-                    <div className="flex gap-3 items-center">
-                      <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-primary/50 ring-2 ring-primary/20 shadow-lg shadow-primary/20 flex-shrink-0">
-                        <img src={specialistImg} alt="Success Story - James R." className="w-full h-full object-cover" />
+
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#07101f] via-[#07101f]/82 to-transparent p-4 sm:p-6">
+                    <div className="grid gap-3 sm:grid-cols-[1.05fr_0.95fr] sm:items-end">
+                      <div className="rounded-[22px] border border-white/10 bg-white/6 px-4 py-4 backdrop-blur-sm">
+                        <div className="flex items-center gap-3">
+                          <img src={specialistImg} alt="Mentor-led support" className="h-12 w-12 rounded-2xl object-cover" />
+                          <div>
+                            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#9db0cb]">Mentor-led</p>
+                            <p className="mt-1 font-display text-2xl font-semibold text-white">18+ years</p>
+                          </div>
+                        </div>
+                        <p className="mt-3 text-sm leading-6 text-white/66">
+                          Cohort support, project feedback, and career guidance help learners build confidence through guided execution.
+                        </p>
                       </div>
-                      <div>
-                        <div className="text-sm font-bold text-white mb-0.5">James R.</div>
-                        <div className="text-[10px] text-[#c8c8b0] uppercase font-semibold tracking-wider">Execution Specialist</div>
+
+                      <div className="rounded-[22px] border border-white/10 bg-white/6 px-4 py-4 backdrop-blur-sm">
+                        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#9db0cb]">Program snapshot</p>
+                        <p className="mt-3 font-display text-xl font-semibold text-white">One path, multiple outcomes.</p>
+                        <p className="mt-2 text-sm leading-6 text-white/66">
+                          Scholarships, role-based tracks, and practical learning in one clear system.
+                        </p>
                       </div>
                     </div>
-                    <div className="space-y-4 pt-4 border-t border-primary/15">
-                      <div className="flex justify-between items-center gap-4">
-                        <span className="text-[10px] text-[#998f81] uppercase font-semibold tracking-wider">Hired By</span>
-                        <span className="text-xs text-[#e5c483] font-bold text-right">Meta-X Agency</span>
-                      </div>
-                      <div className="flex justify-between items-center gap-4">
-                        <span className="text-[10px] text-[#998f81] uppercase font-semibold tracking-wider">Starting Salary</span>
-                        <span className="text-sm text-white font-bold">$82,000</span>
-                      </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                {quickCards.map((item, index) => (
+                  <Reveal key={item.label} delay={220 + index * 80} variant="up">
+                    <div className="interactive-card rounded-[24px] border border-white/10 bg-white/5 p-4 text-white/78">
+                      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8ca0be]">{item.label}</p>
+                      <p className="mt-2 font-display text-2xl text-white">{item.value}</p>
                     </div>
-                  </div>
-                </div>
+                  </Reveal>
+                ))}
               </div>
-            </div>
+            </Reveal>
           </div>
+        </div>
 
-          {/* Right Card - Specialist */}
-          <div ref={card2Ref} className="hidden lg:block">
-            <div className="relative group">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/15 to-amber-600/10 blur-xl opacity-50 group-hover:opacity-70 transition-opacity duration-500 rounded-[2rem]"></div>
-              <div className="relative p-6 xl:p-8 bg-gradient-to-br from-[#1f1d1a]/95 to-[#181614]/95 backdrop-blur-xl rounded-[1.5rem] border border-primary/20 shadow-[0_20px_60px_rgba(229,196,131,0.2)] space-y-6 ring-1 ring-white/10">
-                <div className="flex gap-3 items-center">
-                  <div className="w-12 h-12 xl:w-14 xl:h-14 rounded-full overflow-hidden border-2 border-primary/50 ring-2 ring-primary/20 shadow-lg shadow-primary/20 flex-shrink-0">
-                    <img src={specialistImg} alt="Success Story - James R." className="w-full h-full object-cover" />
-                  </div>
-                  <div>
-                    <div className="text-sm xl:text-base font-bold text-white mb-0.5">James R.</div>
-                    <div className="text-[10px] xl:text-xs text-[#c8c8b0] uppercase font-semibold tracking-wider">Execution Specialist</div>
-                  </div>
+        <div className="relative z-10 mt-6 grid gap-4 sm:grid-cols-3">
+          {heroSignals.map((item, index) => (
+            <Reveal key={item.title} delay={140 + index * 80} variant="up">
+              <article className="interactive-card rounded-[24px] border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/8 text-white">
+                  <span className="material-symbols-outlined icon-hover text-[22px]">{item.icon}</span>
                 </div>
-                <div className="space-y-4 xl:space-y-5 pt-4 border-t border-primary/15">
-                  <div className="flex justify-between items-center gap-4">
-                    <span className="text-[10px] xl:text-xs text-[#998f81] uppercase font-semibold tracking-wider">Hired By</span>
-                    <span className="text-xs xl:text-sm text-[#e5c483] font-bold text-right">Meta-X Agency</span>
-                  </div>
-                  <div className="flex justify-between items-center gap-4">
-                    <span className="text-[10px] xl:text-xs text-[#998f81] uppercase font-semibold tracking-wider">Starting Salary</span>
-                    <span className="text-sm xl:text-base text-white font-bold">$82,000</span>
-                  </div>
-                </div>
+                <h3 className="mt-4 font-display text-xl font-semibold text-white">{item.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-white/62">{item.detail}</p>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+
+        <div className="relative z-10 mt-6 grid grid-cols-2 gap-4 xl:grid-cols-4">
+          {metrics.map((metric, index) => (
+            <Reveal key={metric.label} delay={260 + index * 70} variant="up">
+              <div className="interactive-card rounded-[24px] border border-white/10 bg-white/5 p-4 sm:p-5 backdrop-blur-sm">
+                <div className="font-display text-2xl font-semibold text-white sm:text-3xl">{metric.value}</div>
+                <p className="mt-2 text-sm leading-6 text-white/62">{metric.label}</p>
               </div>
-            </div>
-          </div>
-
+            </Reveal>
+          ))}
         </div>
       </div>
-
     </section>
   );
-};
+}
 
 export default Hero;
